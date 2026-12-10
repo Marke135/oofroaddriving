@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#111612" />
+    <meta name="description" content="Мобильный 3D-симулятор внедорожника с физикой подвески, колёс и трансмиссии." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Offroad / Field Test</title>
+  </head>
+  <body>
+    <main id="app">
+      <div id="world" aria-label="Игровая сцена"></div>
+      <header class="topbar">
+        <button id="menu-button" class="icon-button" aria-label="Открыть меню">☰</button>
+        <div class="brand"><span class="brand-mark">4×4</span><span>FIELD TEST <small>OFF-ROAD SIMULATOR</small></span></div>
+        <div id="surface-label" class="surface-label">КАМЕНЬ / ГРЕБЕНЬ</div>
+      </header>
+      <section class="telemetry" aria-label="Телеметрия автомобиля">
+        <div class="speed"><strong id="speed">0</strong><span>КМ/Ч</span></div>
+        <div class="telemetry-readings">
+          <div class="reading"><span>ENGINE</span><strong><b id="rpm">900</b><small> RPM</small></strong><div class="meter"><i id="rpm-meter"></i></div></div>
+          <div class="reading"><span>GEAR</span><strong id="gear-display">N</strong></div>
+          <div class="reading"><span>BODY ANGLE</span><strong><b id="angle">0°</b></strong></div>
+        </div>
+        <div class="suspension-state"><span>SUSPENSION / TRAVEL</span><div class="suspension-bars"><label>FL<i><b class="suspension-indicator"></b></i></label><label>FR<i><b class="suspension-indicator"></b></i></label><label>RL<i><b class="suspension-indicator"></b></i></label><label>RR<i><b class="suspension-indicator"></b></i></label></div></div>
+        <div class="drive-state"><span id="drive-mode">2WD</span><span id="range-mode">HIGH</span><span id="stuck-state">READY</span></div>
+      </section>
+      <aside class="transmission-panel">
+        <div class="panel-heading"><span>DRIVELINE</span><i></i></div>
+        <button data-toggle="drive" class="toggle-control"><span>4WD</span><b id="fourwd-state">OFF</b></button>
+        <button data-toggle="frontLock" class="toggle-control"><span>FRONT LOCK</span><b id="front-lock-state">OPEN</b></button>
+        <button data-toggle="rearLock" class="toggle-control"><span>REAR LOCK</span><b id="rear-lock-state">OPEN</b></button>
+        <button data-toggle="centerLock" class="toggle-control"><span>CENTER LOCK</span><b id="center-lock-state">OPEN</b></button>
+        <button data-toggle="lowRange" class="toggle-control"><span>LOW RANGE</span><b id="low-range-state">OFF</b></button>
+      </aside>
+      <section class="dashboard">
+        <div class="pedals">
+          <label class="pedal throttle-pedal"><span>THROTTLE <b id="throttle-value">0%</b></span><input id="throttle" aria-label="Газ" type="range" min="0" max="100" value="0" /></label>
+          <label class="pedal brake-pedal"><span>BRAKE <b id="brake-value">0%</b></span><input id="brake" aria-label="Тормоз" type="range" min="0" max="100" value="0" /></label>
+          <label id="clutch-control" class="pedal clutch-pedal"><span>CLUTCH <b id="clutch-value">0%</b></span><input id="clutch" aria-label="Сцепление" type="range" min="0" max="100" value="0" /></label>
+        </div>
+        <div class="gear-control">
+          <div class="gear-label"><span>TRANSMISSION</span><b id="transmission-mode">MANUAL</b></div>
+          <div id="gear-buttons" class="gear-buttons">
+            <button data-gear="R">R</button><button data-gear="N">N</button><button data-gear="1">1</button><button data-gear="2">2</button><button data-gear="3">3</button><button data-gear="4">4</button><button data-gear="5">5</button>
+          </div>
+          <div id="auto-buttons" class="gear-buttons auto-gears hidden">
+            <button data-auto="P">P</button><button data-auto="R">R</button><button data-auto="N">N</button><button data-auto="D">D</button>
+          </div>
+          <button id="mode-button" class="mode-button">SWITCH TO AUTO</button>
+        </div>
+        <div class="steering-control"><span>STEERING</span><input id="steering" aria-label="Рулевое управление" type="range" min="-100" max="100" value="0" /><div class="steer-ends"><span>◀</span><span>▶</span></div></div>
+      </section>
+      <div id="toast" class="toast" role="status"></div>
+      <section id="menu" class="menu">
+        <div class="menu-card">
+          <div class="menu-eyebrow">4×4 / VEHICLE DYNAMICS LAB</div>
+          <h1>OFFROAD<span>FIELD TEST</span></h1>
+          <p>Проверь пределы машины. Каждое колесо, поверхность и блокировка меняют поведение на трассе.</p>
+          <label class="select-row">ТРАНСМИССИЯ<select id="menu-transmission"><option value="manual">Ручная</option><option value="automatic">Автоматическая</option></select></label>
+          <label class="select-row">ЛОКАЦИЯ<select id="terrain-select">
+            <option value="rock">Каменистый гребень</option><option value="mud">Грязевое болото</option><option value="sand">Песчаные дюны</option><option value="forest">Лесная трасса</option><option value="gravel">Гравийный склон</option><option value="ruts">Глубокие колеи</option><option value="water">Брод</option><option value="hill">Крутой подъём</option>
+          </select></label>
+          <label class="select-row">ГРАФИКА<select id="quality-select"><option value="high">Высокая</option><option value="balanced" selected>Сбалансированная</option><option value="performance">Производительность</option></select></label>
+          <div class="menu-actions"><button id="start-button" class="primary-button">НАЧАТЬ ЗАЕЗД <span>→</span></button><button id="reset-button" class="secondary-button">ВЕРНУТЬ АВТОМОБИЛЬ</button></div>
+          <div class="menu-hint">WASD / СТРЕЛКИ — УПРАВЛЕНИЕ · SHIFT — СЦЕПЛЕНИЕ · Q / E — ПЕРЕДАЧИ · R — ВОЗВРАТ</div>
+        </div>
+        <button id="close-menu" class="close-menu" aria-label="Закрыть меню">×</button>
+      </section>
+      <div class="touch-help">WASD / СТРЕЛКИ · SHIFT сцепление · Q/E передачи · R вернуть</div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

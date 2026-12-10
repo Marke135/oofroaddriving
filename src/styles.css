@@ -1,0 +1,150 @@
+:root {
+  font-family: Inter, sans-serif;
+  color: #eef0e9;
+  background: #111612;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --panel: rgba(15, 20, 17, .86);
+  --line: rgba(224, 232, 214, .15);
+  --muted: #9da69b;
+  --lime: #c4f26b;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --condensed: "Arial Narrow", Impact, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: #111612; }
+button, select, input { font: inherit; }
+button { color: inherit; cursor: pointer; }
+#world { position: absolute; inset: 0; }
+#world canvas { display: block; width: 100%; height: 100%; }
+
+.topbar {
+  position: absolute; inset: 0 0 auto; height: 78px; display: flex; align-items: center;
+  gap: 20px; padding: 0 34px; background: linear-gradient(180deg, rgba(9,13,10,.88), transparent);
+  pointer-events: none;
+}
+.topbar > * { pointer-events: auto; }
+.icon-button, .close-menu {
+  border: 1px solid var(--line); background: rgba(18,25,20,.78); width: 42px; height: 42px;
+  font-size: 19px; border-radius: 2px;
+}
+.brand { display: flex; align-items: center; gap: 11px; font: 700 16px var(--condensed); letter-spacing: 1.1px; }
+.brand small { display: block; color: var(--muted); font: 9px var(--mono); letter-spacing: 1px; margin-top: 2px; }
+.brand-mark { display: grid; place-items: center; width: 42px; height: 32px; border: 1px solid var(--lime); color: var(--lime); font: 600 14px var(--mono); }
+.surface-label { margin-left: auto; padding: 9px 12px; border: 1px solid var(--line); background: rgba(17,22,18,.6); color: #d7ddce; font: 10px var(--mono); letter-spacing: .8px; }
+
+.telemetry {
+  position: absolute; top: 96px; left: 34px; width: 236px; padding: 18px 18px 15px;
+  background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(12px);
+}
+.speed { display: flex; align-items: baseline; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.speed strong { font: 600 54px/.9 var(--condensed); letter-spacing: -1px; }
+.speed > span { color: var(--muted); font: 10px var(--mono); }
+.telemetry-readings { display: grid; grid-template-columns: 1fr 54px; gap: 12px; padding: 13px 0 11px; }
+.reading > span, .gear-label > span { display: block; color: var(--muted); font: 9px var(--mono); letter-spacing: .6px; margin-bottom: 5px; }
+.reading strong { font: 500 18px var(--mono); }
+.reading strong small { font-size: 9px; color: var(--muted); }
+.meter { margin-top: 6px; height: 3px; background: #2c342e; }
+.meter i { display: block; height: 100%; width: 8%; background: var(--lime); transition: width .1s; }
+.suspension-state { border-top: 1px solid var(--line); padding: 10px 0 11px; }
+.suspension-state > span { color: var(--muted); font: 8px var(--mono); letter-spacing: .5px; }
+.suspension-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 8px; }
+.suspension-bars label { display: flex; align-items: center; gap: 5px; color: #aab2a7; font: 8px var(--mono); }
+.suspension-bars i { display: block; width: 100%; height: 4px; background: #2c342e; }
+.suspension-bars b { display: block; width: 5%; height: 100%; background: var(--lime); transition: width .1s; }
+.drive-state { display: flex; gap: 6px; }
+.drive-state span { border: 1px solid var(--line); padding: 6px 7px; color: var(--lime); font: 9px var(--mono); letter-spacing: .5px; }
+.drive-state span:last-child { color: var(--muted); }
+
+.transmission-panel {
+  position: absolute; top: 96px; right: 34px; width: 205px; padding: 15px;
+  background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(12px);
+}
+.panel-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; color: var(--muted); font: 9px var(--mono); letter-spacing: 1.1px; }
+.panel-heading i { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 9px var(--lime); }
+.toggle-control { display: flex; width: 100%; justify-content: space-between; align-items: center; padding: 10px 0; border: 0; border-top: 1px solid rgba(224,232,214,.1); background: transparent; text-align: left; }
+.toggle-control span { color: #c7cec4; font: 9px var(--mono); letter-spacing: .2px; }
+.toggle-control b { color: #858f82; font: 9px var(--mono); }
+.toggle-control.active b { color: var(--lime); }
+.toggle-control.active b::before { content: "● "; }
+
+.dashboard {
+  position: absolute; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: grid; grid-template-columns: 232px 220px 170px; align-items: stretch; gap: 1px;
+  background: rgba(221,232,215,.18); border: 1px solid rgba(221,232,215,.18);
+  box-shadow: 0 12px 40px rgba(0,0,0,.24);
+}
+.pedals, .gear-control, .steering-control { background: var(--panel); padding: 15px 16px; backdrop-filter: blur(12px); }
+.pedals { display: grid; gap: 9px; }
+.pedal { display: grid; grid-template-columns: 86px 1fr; gap: 7px; align-items: center; font: 8px var(--mono); letter-spacing: .4px; color: #aab2a7; }
+.pedal b { display: block; color: #eff2e9; margin-top: 4px; font-size: 11px; }
+.pedal input { width: 100%; accent-color: var(--lime); height: 4px; }
+.brake-pedal input { accent-color: #ef846e; }
+.clutch-pedal input { accent-color: #e9c46a; }
+.gear-control { min-width: 220px; }
+.gear-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.gear-label > span { margin: 0; }
+.gear-label > b { color: var(--lime); font: 9px var(--mono); }
+.gear-buttons { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.gear-buttons button { padding: 8px 0; border: 1px solid var(--line); color: #c3cabe; background: rgba(255,255,255,.025); font: 11px var(--mono); }
+.gear-buttons button.active { background: var(--lime); color: #172012; border-color: var(--lime); }
+.auto-gears { grid-template-columns: repeat(4, 1fr); }
+.mode-button { display: block; margin-top: 10px; padding: 5px 0 0; border: 0; background: transparent; color: var(--muted); font: 8px var(--mono); letter-spacing: .5px; }
+.steering-control { width: 170px; color: var(--muted); font: 8px var(--mono); letter-spacing: .4px; }
+.steering-control input { display: block; width: 100%; margin: 23px 0 11px; accent-color: var(--lime); }
+.steer-ends { display: flex; justify-content: space-between; color: #dce5d2; font-size: 11px; }
+.hidden { display: none !important; }
+.toast { position: absolute; top: 82px; left: 50%; transform: translateX(-50%); opacity: 0; padding: 10px 15px; background: rgba(14,19,15,.9); border: 1px solid var(--line); color: var(--lime); font: 10px var(--mono); transition: opacity .2s; pointer-events: none; }
+.toast.visible { opacity: 1; }
+.touch-help { position: absolute; right: 34px; bottom: 25px; color: rgba(238,240,233,.5); font: 8px var(--mono); letter-spacing: .25px; }
+
+.menu { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(7,10,8,.6); backdrop-filter: blur(5px); }
+.menu-card { width: min(520px, calc(100vw - 32px)); padding: clamp(24px, 5vw, 46px); background: rgba(15,20,17,.96); border: 1px solid rgba(220,232,213,.2); box-shadow: 0 24px 100px rgba(0,0,0,.48); }
+.menu-eyebrow { color: var(--lime); font: 9px var(--mono); letter-spacing: 1.5px; }
+.menu-card h1 { margin: 14px 0 10px; font: 800 clamp(39px, 8vw, 58px)/.8 var(--condensed); letter-spacing: -1px; }
+.menu-card h1 span { display: block; color: var(--lime); font-size: 18px; letter-spacing: 3px; margin-top: 12px; }
+.menu-card p { margin: 20px 0 23px; max-width: 400px; color: #a9b0a5; font-size: 12px; line-height: 1.7; }
+.select-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 11px 0; border-top: 1px solid rgba(224,232,214,.12); color: #aab2a7; font: 9px var(--mono); letter-spacing: .4px; }
+.select-row select { width: 58%; padding: 8px; color: #e7ece1; border: 1px solid var(--line); background: #19201a; font: 10px Inter, sans-serif; }
+.menu-actions { display: grid; gap: 8px; margin-top: 22px; }
+.primary-button, .secondary-button { text-align: left; padding: 13px 15px; border: 1px solid var(--lime); background: var(--lime); color: #1b2517; font: 700 10px var(--mono); letter-spacing: .7px; }
+.primary-button span { float: right; font-size: 15px; line-height: 10px; }
+.secondary-button { background: transparent; color: #d2d8ce; border-color: var(--line); }
+.menu-hint { margin-top: 19px; color: #737d72; font: 8px/1.6 var(--mono); letter-spacing: .3px; }
+.close-menu { position: absolute; top: 24px; right: 25px; font-size: 24px; }
+
+@media (max-width: 760px) {
+  .topbar { height: 58px; padding: 0 14px; gap: 11px; }
+  .icon-button { width: 35px; height: 35px; font-size: 16px; }
+  .brand { font-size: 13px; gap: 7px; }
+  .brand-mark { width: 34px; height: 27px; font-size: 11px; }
+  .surface-label { padding: 7px; font-size: 8px; max-width: 120px; text-align: center; }
+  .telemetry { top: 69px; left: 12px; width: 166px; padding: 12px; }
+  .speed strong { font-size: 42px; }
+  .telemetry-readings { grid-template-columns: 1fr 44px; gap: 8px; padding: 9px 0; }
+  .suspension-state { padding: 7px 0 8px; }
+  .suspension-bars { gap: 3px; }
+  .reading strong { font-size: 14px; }
+  .drive-state { gap: 3px; }
+  .drive-state span { padding: 5px 4px; font-size: 7px; }
+  .transmission-panel { top: 69px; right: 12px; width: 156px; padding: 10px 11px; }
+  .toggle-control { padding: 8px 0; }
+  .toggle-control span, .toggle-control b { font-size: 8px; }
+  .dashboard { bottom: max(12px, env(safe-area-inset-bottom)); width: calc(100% - 24px); grid-template-columns: minmax(0, 1fr) 150px; }
+  .pedals { padding: 10px 11px; gap: 5px; }
+  .pedal { grid-template-columns: 67px 1fr; font-size: 7px; gap: 4px; }
+  .pedal b { font-size: 9px; }
+  .gear-control { min-width: 0; padding: 10px; }
+  .gear-buttons { grid-template-columns: repeat(4, 1fr); }
+  .gear-buttons button { padding: 6px 0; }
+  .steering-control { display: none; }
+  .touch-help { display: none; }
+}
+@media (max-width: 390px) {
+  .telemetry { width: 148px; }
+  .transmission-panel { width: 142px; }
+  .dashboard { grid-template-columns: minmax(0, 1fr) 135px; }
+  .pedal { grid-template-columns: 60px 1fr; }
+}
